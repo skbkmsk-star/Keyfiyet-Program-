@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KEYFİYET PROGRAMI</title>
+
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 15px;
+  background: #f4f4f4;
+}
+h1 { text-align:center; }
+section { background:#fff; margin-bottom:10px; padding:10px; border-radius:8px; }
+label { display:block; margin:5px 0; }
+.dark { background:#121212; color:#eee; }
+button { margin-top:10px; padding:6px 10px; }
+</style>
+</head>
+
+<body>
+
+<h1>🕌 KEYFİYET PROGRAMI</h1>
+<p style="text-align:center;font-size:0.85rem;">
+🔁 Zincir Kırılmasın: <strong><span id="streak">0</span> gün</strong>
+</p>
+
+<section>
+<h3>🌙 Gece & Sabah</h3>
+<label><input type="checkbox"> Teheccüd Namazı</label>
+<label><input type="checkbox"> Rabıta Şerife</label>
+<label><input type="checkbox"> Sabah Namazı</label>
+<label><input type="checkbox"> Sabah Duaları</label>
+</section>
+
+<section>
+<h3>☀️ Gün İçinde</h3>
+<label><input type="checkbox"> Yasin-i Şerif</label>
+<label><input type="checkbox"> Duha Namazı</label>
+<label><input type="checkbox"> Öğle Namazı</label>
+<label><input type="checkbox"> İkindi Namazı</label>
+</section>
+
+<section>
+<h3>🌇 Akşam & Gece</h3>
+<label><input type="checkbox"> Akşam Namazı</label>
+<label><input type="checkbox"> Evvabin Namazı</label>
+<label><input type="checkbox"> Yatsı Namazı</label>
+<label><input type="checkbox"> Tesbih Namazı</label>
+</section>
+
+<section>
+<h3>📿 Tesbihatlar</h3>
+<label>Salavat: <input type="number" value="0"></label>
+<label>Tevhid: <input type="number" value="0"></label>
+<label>İstiğfar: <input type="number" value="0"></label>
+</section>
+
+<button onclick="toggleDark()">🌙 Koyu Mod</button>
+
+<script>
+function toggleDark() {
+  document.body.classList.toggle("dark");
+}
+
+// 🔁 Zincir Sistemi
+const today = new Date().toDateString();
+let streak = parseInt(localStorage.getItem("streak") || "0");
+const lastDay = localStorage.getItem("lastDay");
+
+document.querySelectorAll("input[type=checkbox]").forEach(cb=>{
+  cb.addEventListener("change", ()=>{
+    if (lastDay !== today) {
+      const yesterday = new Date(Date.now()-86400000).toDateString();
+      streak = (lastDay === yesterday) ? streak+1 : 1;
+      localStorage.setItem("streak", streak);
+      localStorage.setItem("lastDay", today);
+      document.getElementById("streak").innerText = streak;
+    }
+  });
+});
+
+document.getElementById("streak").innerText = streak;
+</script>
+
+</body>
+</html>
